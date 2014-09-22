@@ -44,7 +44,7 @@ First, we declare a global variable of type `ui.Window`. Windows hold other cont
 
 You'll notice that all our UI work is done inside a closure passed to the function `ui.Do()`. Most windowing systems actually hate being run on multiple threads, so `ui.Do()` is a compromise to keep things nice and serialized for the underlying OS. Except for event handlers, all UI code should be passed to `ui.Do()`.
 
-We run `ui.Do()` as a goroutine because t will wait for the function to finish running before it returns, and we haven't even launched the UI main loop yet.
+We run `ui.Do()` as a goroutine because it will wait for the function to finish running before it returns, and we haven't even launched the UI main loop yet.
 
 The next few assignments should be straightforward: we create a text field, a button, and a label where our greeting will go. The only odd thing here is the use of `StandaloneLabel`: by default, labels have their positions adjusted so that they look correct when placed to the left of another control. Standalone labels don't have this adjustment, and both the greeting label and the instructional text (added later) stand on their own.
 
