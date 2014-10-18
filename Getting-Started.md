@@ -17,7 +17,7 @@ func main() {
 		button := ui.NewButton("Greet")
 		greeting := ui.NewLabel("")
 		stack := ui.NewVerticalStack(
-			ui.NewStandaloneLabel("Enter your name:"),
+			ui.NewLabel("Enter your name:"),
 			name,
 			button,
 			greeting)
@@ -75,7 +75,7 @@ These few assignments should be straightforward: we create a text field, a butto
 
 ```go
 		stack := ui.NewVerticalStack(
-			ui.NewStandaloneLabel("Enter your name:"),
+			ui.NewLabel("Enter your name:"),
 			name,
 			button,
 			greeting)
