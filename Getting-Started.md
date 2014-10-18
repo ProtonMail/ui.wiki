@@ -15,7 +15,7 @@ func main() {
 	go ui.Do(func() {
 		name := ui.NewTextField()
 		button := ui.NewButton("Greet")
-		greeting := ui.NewStandaloneLabel("")
+		greeting := ui.NewLabel("")
 		stack := ui.NewVerticalStack(
 			ui.NewStandaloneLabel("Enter your name:"),
 			name,
@@ -68,10 +68,10 @@ We run `ui.Do()` as a goroutine because it will wait for the function to finish 
 ```go
 		name := ui.NewTextField()
 		button := ui.NewButton("Greet")
-		greeting := ui.NewStandaloneLabel("")
+		greeting := ui.NewLabel("")
 ```
 
-These few assignments should be straightforward: we create a text field, a button, and a label where our greeting will go. The only odd thing here is the use of `StandaloneLabel`: by default, labels have their positions adjusted so that they look correct when placed to the left of another control. Standalone labels don't have this adjustment, and both the greeting label and the instructional text (added later) stand on their own.
+These few assignments should be straightforward: we create a text field, a button, and a label where our greeting will go.
 
 ```go
 		stack := ui.NewVerticalStack(
