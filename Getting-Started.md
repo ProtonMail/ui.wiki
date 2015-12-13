@@ -9,34 +9,34 @@ import (
 	"github.com/andlabs/ui"
 )
 
-var window ui.Window
-
 func main() {
-	go ui.Do(func() {
-		name := ui.NewTextField()
+	err := ui.Main(func() {
+		name := ui.NewEntry()
 		button := ui.NewButton("Greet")
 		greeting := ui.NewLabel("")
-		stack := ui.NewVerticalStack(
-			ui.NewLabel("Enter your name:"),
-			name,
-			button,
-			greeting)
-		window = ui.NewWindow("Hello", 200, 100, stack)
-		button.OnClicked(func() {
+		box := ui.NewVerticalBox()
+		box.Append(ui.NewLabel("Enter your name:"), false)
+		box.Append(name, false)
+		box.Append(button, false)
+		box.Append(greeting, false)
+		window := ui.NewWindow("Hello", 200, 100, false)
+		window.SetChild(box)
+		button.OnClicked(func(*Button) {
 			greeting.SetText("Hello, " + name.Text() + "!")
 		})
-		window.OnClosing(func() bool {
-			ui.Stop()
+		window.OnClosing(func(*Window) bool {
+			ui.Quit()
 			return true
 		})
 		window.Show()
 	})
-	err := ui.Go()
 	if err != nil {
 		panic(err)
 	}
 }
 ```
+
+## TODO rewrite everything below
 
 ## Running Package UI
 
