@@ -21,10 +21,10 @@ func main() {
 		box.Append(greeting, false)
 		window := ui.NewWindow("Hello", 200, 100, false)
 		window.SetChild(box)
-		button.OnClicked(func(*Button) {
+		button.OnClicked(func(*ui.Button) {
 			greeting.SetText("Hello, " + name.Text() + "!")
 		})
-		window.OnClosing(func(*Window) bool {
+		window.OnClosing(func(*ui.Window) bool {
 			ui.Quit()
 			return true
 		})
