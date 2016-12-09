@@ -21,3 +21,7 @@ mingw32-make
 
 cp out/libui.a $GOPATH/src/github.com/andlabs/ui/libui_$(GOOS)_$(GOARCH).a
 ```
+
+# cross-compiling
+
+For windows, mingw-w64 v5 is needed.
